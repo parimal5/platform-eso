@@ -1,0 +1,13 @@
+{
+  "name": "secureapp-eso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small application for learning External Secrets Operator",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

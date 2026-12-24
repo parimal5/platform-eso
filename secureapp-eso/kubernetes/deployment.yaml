@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secureapp
+  namespace: secureapp
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: secureapp
+
+  template:
+    metadata:
+      labels:
+        app: secureapp
+
+    spec:
+      containers:
+        - name: secureapp
+          image: parimal5/secureapp:0.1.0
+
+          ports:
+            - containerPort: 3000
+
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: secureapp-config
+                  key: DB_USERNAME
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secureapp-config
+                  key: DB_PASSWORD
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
